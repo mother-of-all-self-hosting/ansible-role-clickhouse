@@ -42,6 +42,7 @@
               {{ clickhouse_container_network }}
           register: clickhouse_network_deletion_result
           changed_when: clickhouse_container_network in clickhouse_network_deletion_result.stdout
+          failed_when: clickhouse_network_deletion_result.rc != 0 and 'not found' not in clickhouse_network_deletion_result.stderr
 
     - name: Ensure ClickHouse path does not exist
       ansible.builtin.file:
