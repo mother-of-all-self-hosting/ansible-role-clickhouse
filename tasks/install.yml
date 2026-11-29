@@ -113,5 +113,7 @@
         or clickhouse_config_file_result.changed | default(false)
         or clickhouse_container_image_pull_result_ansible_module.changed | default(false)
         or clickhouse_container_image_pull_result_command.changed | default(false)
+        or clickhouse_network_creation_result_ansible_module.changed | default(false)
+        or clickhouse_network_creation_result_command.changed | default(false)
         or clickhouse_systemd_service_result.changed | default(false)
       }}
