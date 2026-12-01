@@ -27,6 +27,8 @@ clickhouse_config_path: "{{ clickhouse_base_path }}/config"
 # renovate: datasource=docker depName=clickhouse/clickhouse-server
 clickhouse_version: 26.11.6.4
 
+clickhouse_architecture: amd64
+
 clickhouse_uid: ""
 clickhouse_gid: ""
 
