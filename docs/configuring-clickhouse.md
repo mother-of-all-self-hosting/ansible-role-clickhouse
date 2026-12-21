@@ -98,7 +98,11 @@ Read the [Backup and Restore](https://clickhouse.com/docs/en/operations/backup) 
 
 ## Upgrading ClickHouse
 
-ClickHouse is supposed to auto-upgrade its data as you upgrade to a newer version. There's nothing special that needs to be done.
+Before upgrading an existing deployment, review the backward-incompatible changes in the [ClickHouse changelog](https://clickhouse.com/docs/whats-new/changelog) for every release after your running version through the target version. [Back up your data](#backing-up-a-database) and complete any required schema migrations, data rewrites or settings changes before deploying the new version.
+
+For example, the [ClickHouse 26.12 changelog](https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelogs/v26.12.1.2964-stable.md#backward-incompatible-change) describes MergeTree key expressions that must be changed before upgrading and older compressed blocks that exceed the new read limits.
+
+Once the prerequisites are complete, rerun the Ansible playbook as shown in [Installing](#installing) to deploy the newer version.
 
 ## Troubleshooting
 
