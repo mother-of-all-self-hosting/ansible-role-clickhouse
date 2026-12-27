@@ -44,7 +44,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --mount type=bind,src={{ clickhouse_backups_path }},dst=/backups \
       --tmpfs=/tmp:rw,noexec,nosuid,size={{ clickhouse_container_tmpfs_tmp_size }} \
       {% for arg in clickhouse_container_extra_arguments %}
-      {{ arg }}
+      {{ arg }} \
       {% endfor %}
       {{ clickhouse_container_image }} \
       {% for arg in clickhouse_process_extra_arguments %}
