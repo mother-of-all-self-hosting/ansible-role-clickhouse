@@ -58,6 +58,7 @@
       register: clickhouse_container_staleness_file_stat_results
       loop:
         - "{{ clickhouse_base_path }}/env"
+        - "{{ clickhouse_config_path }}/config.yaml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ clickhouse_identifier }}.service"
 
 - name: Determine whether ClickHouse container is stale
